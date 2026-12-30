@@ -52,7 +52,7 @@ for filename in [f for f in os.listdir("frontend/templates") if os.path.isfile("
         file.write(filedata)
 
 print("Restarting gunicorn")
-subprocess.run("pkill gunicorn; gunicorn -b 127.0.0.1:5000 app:app --daemon --log-file /var/log/gunicorn_error.log", shell=True)
+subprocess.run("systemctl restart go-problems", shell=True)
 
 print("Updating version number in config")
 with open("config.py", "r") as file:
